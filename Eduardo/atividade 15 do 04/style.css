@@ -1,0 +1,107 @@
+/* Configurações Gerais */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1a1a2e; /* Azul Escuro */
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Container do Formulário */
+.signup-form {
+    background-color: #0061cf; /* Roxo/Azul Profundo */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 450px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #e4fff6;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+/* Estilização dos Campos */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+    padding: 12px;
+    border-radius: 6px;
+    border: 2px solid #0f3460;
+    background-color: #0f3460;
+    color: white;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+/* Validações: Borda Verde para Válido / Vermelha para Inválido */
+/* Usamos :focus-within ou apenas :invalid/:valid após interação */
+input:not(:placeholder-shown):invalid, 
+select:not(:placeholder-shown):invalid {
+    border-color: #eb0027; /* Vermelho */
+}
+
+input:not(:placeholder-shown):valid, 
+select:not(:placeholder-shown):valid {
+    border-color: #38eb38; /* Verde */
+}
+
+/* Rádios e Checkbox */
+.radio-group {
+    display: flex;
+    gap: 15px;
+    font-size: 0.85rem;
+}
+
+.checkbox-group {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+/* Botão com Efeito Transition no Hover */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #48bb98;
+    color: #1a1a2e;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.4s ease-in-out; /* Efeito de transição */
+}
+
+button:hover {
+    background-color: #07b416;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(78, 204, 163, 0.3);
+}
+
+/* Responsividade básica */
+@media (max-width: 480px) {
+    .signup-form {
+        width: 90%;
+        padding: 20px;
+    }
+}

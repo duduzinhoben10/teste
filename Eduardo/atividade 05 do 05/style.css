@@ -1,0 +1,267 @@
+/* --- CONFIGURAÇÃO GLOBAL --- */
+:root {
+    --brand-color: #c60000; /* Vermelho vibrante editorial */
+    --text-dark: #0f172a; /* Azul-preto moderno */
+    --text-muted: #64748b;
+    --bg-main: #ffffff;
+    --bg-header: rgba(255, 255, 255, 0.9); /* Para efeito de vidro */
+    --border-color: #e2e8f0;
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.05);
+    
+    /* Fontes */
+    --font-heading: 'Playfair Display', serif; /* Elegante para manchetes */
+    --font-body: 'Inter', -apple-system, sans-serif; /* Limpa para textos */
+    
+    /* Transição */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+img { width: 100%; display: block; height: auto; }
+
+a { text-decoration: none; color: inherit; }
+
+/* --- HEADER (BASE) --- */
+.main-header {
+    background-color: var(--bg-header);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header-content {
+    display: flex;
+    flex-direction: column; /* Pilha no mobile */
+    align-items: center;
+    padding: 1rem;
+    gap: 1rem;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+.logo span { color: var(--brand-color); }
+
+/* Esconde Navbar e Busca no Mobile (ou faz dropdown se quiser) */
+.navbar, .search-box { display: none; }
+
+/* --- LAYOUT CONTAINER (MOBILE-FIRST) --- */
+.grid-container {
+    display: flex;
+    flex-direction: column; /* Uma única coluna */
+    padding: 1.5rem;
+    gap: 2rem;
+}
+
+/* Requisito: Manchete -> Sidebar -> Artigos */
+/* Para controlar a ordem via CSS, usamos flex order */
+.main-content { display: flex; flex-direction: column; order: 1; }
+.manchete { order: 1; }
+.artigos-extras { order: 3; margin-top: 2rem; }
+
+.sidebar {
+    order: 2; /* Fica entre manchete e artigos */
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+/* Estilo da Manchete Mobile */
+.manchete .category {
+    color: var(--brand-color);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.manchete img {
+    border-radius: 8px;
+    box-shadow: var(--shadow-md);
+}
+
+.manchete h1 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    margin: 1.5rem 0 1rem;
+    line-height: 1.1;
+}
+
+/* --- REQUISITOS TÉCNICOS: BREAKPOINTS --- */
+
+/* --- TABLET (Breakpoint: min-width: 600px) --- */
+@media (min-width: 600px) {
+    /* Ativar Layout Grid 2x2 */
+    .grid-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+
+    /* Manchete ocupa as duas colunas */
+    .main-content {
+        grid-column: span 2;
+    }
+
+    /* Header alinhado: Logo à esquerda, busca à direita */
+    .header-content {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 1rem 5%;
+    }
+    
+    .search-box { display: block; }
+    .search-box input {
+        padding: 8px 15px;
+        border: 1px solid var(--border-color);
+        border-radius: 20px;
+        background: #f1f5f9;
+    }
+}
+
+/* --- DESKTOP (Breakpoint: min-width: 1024px) --- */
+@media (min-width: 1024px) {
+    /* Ativar Layout 3 Colunas */
+    .grid-container {
+        grid-template-columns: 1fr 1fr 320px;
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 3rem 1rem;
+    }
+
+    /* Coluna 1 e 2: Conteúdo Principal */
+    .main-content {
+        grid-column: span 2;
+        padding-right: 2rem;
+    }
+
+    /* Coluna 3: Sidebar Estática (Fica no topo enquanto rola) */
+    .sidebar {
+        grid-column: 3;
+        grid-row: 1 / span 3; /* Ocupa toda a altura */
+        background: none;
+        border-left: 2px solid var(--border-color);
+        padding: 0 0 0 2rem;
+        margin-top: 0;
+        
+        position: sticky; /* Gruda ao rolar */
+        top: 100px;
+        height: fit-content;
+    }
+
+    /* Header Glassmorphism Estilo NYT */
+    .main-header {
+        backdrop-filter: blur(8px);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    /* Navbar Sofisticada */
+    .navbar {
+        display: block;
+        width: 100%;
+        border-top: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
+        margin: 10px 0;
+    }
+    .header-content {
+        flex-wrap: wrap; /* Para a navbar ocupar uma linha inteira abaixo */
+        gap: 0.5rem;
+    }
+
+    .navbar ul {
+        display: flex;
+        justify-content: center;
+        list-style: none;
+        gap: 40px;
+        padding: 10px 0;
+    }
+
+    .navbar a {
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: var(--transition-smooth);
+    }
+    .navbar a:hover { color: var(--brand-color); }
+
+    /* Estilo dos Artigos Extras Desktop */
+    .artigos-extras {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+        border-top: 4px solid var(--text-dark);
+        padding-top: 2rem;
+    }
+    
+    .section-title {
+        font-size: 1rem;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+        grid-column: 1 / -1;
+    }
+
+    .extra-item {
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: var(--transition-smooth);
+        cursor: pointer;
+    }
+    .extra-item:hover { color: var(--brand-color); text-decoration: underline; }
+}
+
+/* --- ESTILOS VISUAIS FINO DENTRO DA GRID --- */
+
+/* Estilo Sidebar */
+.sidebar-title {
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--brand-color);
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+.destaques-list { list-style: none; }
+.destaques-list li {
+    font-weight: 700;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+.destaques-list li::before {
+    content: "●";
+    color: var(--brand-color);
+    margin-right: 8px;
+}
+.destaques-list a:hover { text-decoration: underline; }
+
+/* Read More button */
+.read-more {
+    display: inline-block;
+    margin-top: 1rem;
+    font-weight: 700;
+    color: var(--brand-color);
+    transition: var(--transition-smooth);
+}
+.read-more:hover { transform: translateX(5px); }
+
+/* --- FOOTER --- */
+.main-footer {
+    background-color: var(--text-dark);
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem;
+    font-size: 0.85rem;
+}

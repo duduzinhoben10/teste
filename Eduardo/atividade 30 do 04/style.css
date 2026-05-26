@@ -1,0 +1,165 @@
+/* Importando uma fonte moderna */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    /* Fundo Animado */
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 80px;
+    color: white;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 30px;
+    font-weight: 500;
+    transition: opacity 0.3s;
+}
+
+nav a:hover {
+    opacity: 0.7;
+}
+
+/* Hero Container */
+.hero-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Diferencial: Glassmorphism Card */
+.glass-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+    width: 90%;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    padding: 60px;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Conteúdo de Texto */
+.hero-content h1 {
+    font-size: 3.5rem;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 25px;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.hero-content p {
+    color: white;
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    opacity: 0.9;
+    max-width: 450px;
+}
+
+/* Botão Estilizado */
+.btn-main {
+    background: #76ff03;
+    color: #1a1a1a;
+    padding: 18px 45px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(118, 255, 3, 0.3);
+    transition: all 0.3s;
+}
+
+.btn-main:hover {
+    transform: scale(1.05);
+    background: #b2ff59;
+    box-shadow: 0 15px 25px rgba(118, 255, 3, 0.4);
+}
+
+/* Lado Visual */
+.hero-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-img {
+    width: 100%;
+    max-width: 400px;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.2));
+}
+
+.flags-row {
+    margin-top: 30px;
+    font-size: 2.5rem;
+    display: flex;
+    gap: 15px;
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+}
+
+.flag {
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.flag:hover {
+    transform: translateY(-10px) scale(1.2);
+}
+
+/* Responsividade Básica */
+@media (max-width: 900px) {
+    .glass-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 40px 20px;
+    }
+    .hero-content h1 { font-size: 2.5rem; }
+    .hero-content p { margin: 0 auto 30px; }
+    .navbar { padding: 20px; }
+    nav { display: none; }
+}

@@ -1,0 +1,189 @@
+/* Reset e Variáveis */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --rolex-green: #006039;
+    --rolex-gold: #c5a059;
+    --glass: rgba(255, 255, 255, 0.1);
+    --font-serif: 'Times New Roman', Times, serif;
+}
+
+body {
+    background-color: #050505;
+    color: white;
+    font-family: var(--font-serif);
+    overflow-x: hidden;
+}
+
+/* --- NAVBAR PROFISSIONAL --- */
+.navbar {
+    position: fixed; /* Fixa no topo ao rolar */
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px); /* Efeito de vidro */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: var(--rolex-gold);
+    text-transform: uppercase;
+    text-shadow: 0 0 15px rgba(197, 160, 89, 0.3);
+}
+
+.nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #eee;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.4s;
+}
+
+/* Animação de linha embaixo do link */
+.hover-underline {
+    position: relative;
+}
+.hover-underline::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--rolex-gold);
+    transition: 0.3s;
+}
+.hover-underline:hover::after {
+    width: 100%;
+}
+
+/* --- HERO COM ZOOM SUAVE --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://classic.exame.com/wp-content/uploads/2023/03/Oyster-Perpetual-Yacht-Master-42-003.jpg?quality=70&strip=info');
+    background-size: cover;
+    background-position: center;
+    animation: slowZoom 20s infinite alternate; /* Movimento lento da imagem */
+    z-index: -1;
+}
+
+@keyframes slowZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.8) 100%);
+    z-index: 0;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 900px;
+}
+.overlay {
+    position: absolute;
+    inset: 0;
+    /* Escurece mais o topo (0%) e a base (100%) e deixa o meio mais visível */
+    background: linear-gradient(to bottom, 
+        rgba(0,0,0,0.7) 0%, 
+        rgba(0,0,0,0.2) 50%, 
+        rgba(0,0,0,0.8) 100%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+
+p {
+    font-size: 1.2rem;
+    color: #ccc;
+    max-width: 600px;
+    margin: 0 auto 40px;
+    font-style: italic;
+}
+
+/* --- BOTÕES LUXUOSOS --- */
+.button-group {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.btn-cta, .btn-secondary {
+    padding: 18px 40px;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-cta {
+    background: var(--rolex-green);
+    color: white;
+    border: 1px solid var(--rolex-green);
+}
+
+.btn-cta:hover {
+    background: #004d2e;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    transform: translateY(-5px);
+}
+
+.btn-secondary {
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(5px);
+}
+
+.btn-secondary:hover {
+    background: white;
+    color: black;
+    transform: translateY(-5px);
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rolex 3D Experience</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar" data-aos="fade-down">
+        <div class="logo">Rolex</div>
+        <ul class="nav-links">
+            <li><a href="#" class="hover-underline">Início</a></li>
+            <li><a href="#" class="hover-underline">Coleções</a></li>
+            <li><a href="#" class="hover-underline">Mundo Rolex</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="scene">
+        <div class="hero-bg" id="background"></div>
+        <div class="overlay"></div>
+        
+        <div class="content">
+            <span class="tagline" data-aos="fade-up">Hand-crafted Excellence</span>
+            <h1 data-aos="fade-up" data-aos-delay="200">Onde a sofisticação encontra seu pulso</h1>
+            <p data-aos="fade-up" data-aos-delay="400">A expressão máxima da maestria suíça.</p>
+            
+            <div class="button-group" data-aos="zoom-in" data-aos-delay="600">
+                <a href="#" class="btn-cta">Explorar Agora</a>
+                <a href="#" class="btn-secondary">Configurar</a>
+            </div>
+        </div>
+    </header>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true });
+
+        // Lógica do Movimento 3D (Parallax)
+        const scene = document.getElementById('scene');
+        const background = document.getElementById('background');
+
+        scene.addEventListener('mousemove', (e) => {
+            // Calcula a posição do mouse em relação ao centro da tela
+            let x = (window.innerWidth / 2 - e.pageX) / 25;
+            let y = (window.innerHeight / 2 - e.pageY) / 25;
+
+            // Aplica a rotação e o movimento 3D
+            background.style.transform = `rotateY(${x}deg) rotateX(${y}deg) scale(1.1)`;
+        });
+
+        // Resetar posição quando o mouse sai
+        scene.addEventListener('mouseleave', () => {
+            background.style.transform = `rotateY(0deg) rotateX(0deg) scale(1.1)`;
+        });
+    </script>
+</body>
+</html>

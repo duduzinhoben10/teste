@@ -1,0 +1,102 @@
+/* Centraliza tudo na página */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    transition: background 0.3s;
+    padding: 20px;
+    background-color: #f4f4f4;
+    
+    /* Flexbox para centralizar o conteúdo do body */
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    min-height: 100vh;
+    margin: 0;
+}
+
+body.dark-theme {
+    background-color: #222;
+    color: white;
+}
+
+/* Estilização do formulário */
+.form-container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 400px; /* Largura máxima do formulário */
+    margin-top: 20px;
+}
+
+.dark-theme .form-container {
+    background: #121212;
+}
+
+/* Ajuste dos inputs e botões para ocuparem a largura total */
+input, textarea {
+    width: 100%;
+    padding: 35px;
+    border-radius: 9px;
+    border: 1px solid #ccc;
+    box-sizing: border-box; /* Garante que o padding não quebre a largura */
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    border-radius: 9px;
+    border: 1px solid #03791c;
+    box-sizing: border-box;
+}
+
+/* Estilo específico para os botões */
+button {
+    cursor: pointer;
+    font-weight: bold;
+    border: none;
+    transition: filter 0.2s;
+}
+
+.escuro {
+    cursor: pointer;
+    font-weight: bold;
+    border: none;
+    transition: filter 0.2s;
+    border-radius: 30px;
+    padding: 6px;
+}
+
+#btn-theme {
+    max-width: 180px; /* Botão de tema um pouco menor */
+    background-color: #0084ffe0;
+    color: white;
+}
+
+#btn-adicionar {
+    background-color: #0084ff;
+    color: white;
+}
+
+button:hover {
+    filter: brightness(1.2);
+}
+
+/* Container de cards também centralizado */
+#container-cards {
+    width: 100%;
+    max-width: 400px;
+    margin-top: 20px;
+}
+
+.card {
+    background:white;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 5px solid #007bff;
+    box-shadow: 0 2px 4px rgba (0,0,0,0.5) ;
+
+}

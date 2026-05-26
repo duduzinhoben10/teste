@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscrição - Atividade Prática</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <form class="signup-form">
+        <h2>Formulário de Inscrição</h2>
+
+        <div class="form-group">
+            <label for="nome">Nome Completo:</label>
+            <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" placeholder="email@exemplo.com" required>
+        </div>
+
+        <div class="form-group">
+            <label for="senha">Senha (mínimo 8 caracteres):</label>
+            <input type="password" id="senha" name="senha" minlength="8" required>
+        </div>
+
+        <div class="form-group">
+            <label for="area">Área de Interesse:</label>
+            <select id="area" name="area" required>
+                <option value="" disabled selected>Selecione uma área...</option>
+                <option value="frontend">Front-End</option>
+                <option value="backend">Back-End</option>
+                <option value="uxui">Ux-Ui</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Nível de Experiência:</label>
+            <div class="radio-group">
+                <label><input type="radio" name="nivel" value="iniciante" required> Iniciante</label>
+                <label><input type="radio" name="nivel" value="intermediario"> Intermediário</label>
+                <label><input type="radio" name="nivel" value="avancado"> Avançado</label>
+            </div>
+        </div>
+
+        <div class="form-group checkbox-group">
+            <input type="checkbox" id="termos" name="termos" required>
+            <label for="termos">Aceito os termos de uso</label>
+        </div>
+
+        <button type="submit">Enviar Inscrição</button>
+    </form>
+
+</body>
+</html>

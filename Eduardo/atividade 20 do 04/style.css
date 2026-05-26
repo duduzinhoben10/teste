@@ -1,0 +1,82 @@
+/* 1. Reset Básico conforme a atividade */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* 2. Container para centralizar o card na tela */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f5f5f7; 
+}
+
+/* 3. O Card de Produto */
+.card {
+    width: 300px;          
+    padding: 20px;          
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 15px;    
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px); 
+}
+
+/* 4. Imagem do Produto */
+.card img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+/* 5. Títulos (Nome e Preço) */
+.card h2 {
+    font-size: 23px;
+    color: #1d1d1f;
+    line-height: 1.3;
+    margin-bottom: 8px; 
+}
+
+.card h3 {
+    font-size: 1.4rem;
+    color: #000;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* 6. Descrição com margin-bottom */
+.card p {
+    font-size: 0.9rem;
+    color: #6e6e73;
+    line-height: 1.5;
+    margin-bottom: 20px; 
+}
+
+/* 7. Botão de Compra */
+.btn-comprar {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: #0071e3; 
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.2s ease;
+}
+
+.btn-comprar:hover {
+    background-color: #0056ac;
+}
+
